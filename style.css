@@ -1,0 +1,136 @@
+/* ======================== 
+GLOBAL CONFIGS - NAGYDZGN 2026
+=================================================== */
+@charset "UTF-8";
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ /* Scroll Bar Padrão (Firefox) */
+ scrollbar-width: thin; /* Opções: auto, thin, none */
+ scrollbar-color: var(--cor-scroll-thumb) var(--cor-scroll-track); /* [Cor do botão] [Cor do fundo] - Apenas cores sólidas */
+}
+/* ======================== 
+:ROOT - Altere aqui para cada projeto
+=================================================== */
+:root {
+ /* Cores principais */
+ --cor-primaria: #b0884e;
+ --cor-fundo: #f4efe4;
+ --cor-texto: #1b1b1b;
+ --cor-branca: #ffffff;
+ --cor-preta: #000000;
+ --cor-links: #351ad0;
+
+ /* Cores do Scroll */
+ --cor-scroll-thumb: #8750f7;
+ --cor-scroll-track: #2a1454;
+
+ /* Tipografia */
+ --fonte-padrao: 'Roboto', sans-serif;
+ --fonte-titulos: 'Oxanium', sans-serif;
+ --peso-normal: 400;
+ --peso-negrito: 700;
+
+ --tamanho-texto-p: 1rem; /* 16px */
+ --altura-linha-p: 1.6; /* 160% */
+ --tamanho-titulo-h1: 2.5rem; /* 40px */
+}
+/* ======================== 
+CUSTOMIZAÇÃO DE SCROLL WEBKIT (Chrome, Safari, Edge)
+=================================================== */
+/* 1. Container da barra */
+*::-webkit-scrollbar {
+ width: 10px; /* Largura vertical */
+ height: 10px; /* Altura horizontal */
+}
+/* 2. A barra colorida (Thumb)*/
+*::-webkit-scrollbar-thumb {
+ background: linear-gradient(180deg, var(--cor-scroll-thumb) 0%, var(--cor-scroll-track) 100%); /* MODELO COM DEGRADÊ */
+ /* background: var(--cor-scroll-thumb); */ /* OPÇÃO 1 Cor sólida */
+ /* background: radial-gradient(#fff, #000); */ /* OPÇÃO 2 Degradê circular */
+ border-radius: 20px;
+ border: 3px solid var(--cor-scroll-track); /* Truque para dar respiro lateral */
+ /* box-shadow: 0 0 10px var(--cor-scroll-thumb); */ /* Efeito Neon */
+ /* box-shadow: inset 0 0 5px #fff; */ /* Reflexo interno */
+}
+/* 3. O Fundo (Track) */
+*::-webkit-scrollbar-track {
+ background: var(--cor-scroll-track);
+ /* background: transparent; */ /* Fundo invisível */
+ /* box-shadow: inset 0 0 5px #000; */ /* Profundidade interna */
+ /* border-radius: 10px; */
+}
+/* 4. Efeito Hover */
+*::-webkit-scrollbar-thumb:hover {
+ background: var(--cor-scroll-thumb); /* Cor sólida ao passar o mouse */
+}
+/* 5. Extras */
+*::-webkit-scrollbar-button {
+ display: none; /* Esconde setas de topo/base */
+}
+*::-webkit-scrollbar-corner {
+ background: var(--cor-scroll-track); /* Canto quando tem scroll vertical e horizontal */
+}
+/* Seleção de texto */
+::selection {
+ background-color: var(--cor-primaria);
+ color: var(--cor-branca);
+}
+/* ======================== 
+ESTILOS DE BASE
+=================================================== */
+html {
+ scroll-behavior: smooth;
+ font-size: 100%;
+}
+body {
+ width: 100%;
+ /* Ordem: peso tamanho/altura-da-linha família */
+ font: var(--peso-normal) var(--tamanho-texto-p) / var(--altura-linha-p) var(--fonte-padrao);
+ color: var(--cor-texto);
+ background-color: var(--cor-fundo);
+ overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+h4 {
+ font-family: var(--fonte-titulos);
+ font-weight: var(--peso-negrito);
+ color: var(--cor-primaria);
+ text-wrap: balance;
+}
+h1 {
+ font-size: var(--tamanho-titulo-h1);
+ line-height: 1.2;
+}
+h2 {
+ font-size: 2rem;
+}
+h3 {
+ font-size: 1.75rem;
+}
+h4 {
+ font-size: 1.5rem;
+}
+p {
+ /* A maioria dos estilos de 'p' já são herdados do 'body'. Só precisamos ajustar o que for específico. */
+ max-width: 65ch; /* Limite de caracteres para leitura confortável */
+ margin-bottom: 1.5rem;
+}
+a {
+ color: var(--cor-links);
+ text-decoration: none; /* Agora sim removemos o sublinhado de forma segura */
+ font-weight: var(--peso-negrito);
+ transition: 0.3s ease;
+}
+a:hover {
+ text-decoration: underline; /* Boa prática: devolve o sublinhado no hover */
+ opacity: 0.8;
+}
+img {
+ max-width: 100%;
+ display: block;
+ height: auto;
+}
